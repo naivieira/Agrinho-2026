@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroForte 🌱</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#e8f5e9;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(rgba(0,0,0,0.6),
+  rgba(0,0,0,0.6)),
+  url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1600");
+  background-size:cover;
+  background-position:center;
+  color:white;
+  text-align:center;
+  padding:110px 20px;
+}
+
+.hero h1{
+  font-size:55px;
+  margin:0;
+  animation:fadeDown 1.5s ease;
+}
+
+.hero p{
+  font-size:18px;
+  animation:fadeUp 1.5s ease;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+h2{
+  color:#1b5e20;
+  margin-top:40px;
+}
+
+/* GRID CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.card{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.6s ease;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover{
+  transform:scale(1.05);
+}
+
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:15px;
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+  gap:20px;
+  margin-top:30px;
+  text-align:center;
+}
+
+.stat{
+  background:#2e7d32;
+  color:white;
+  padding:20px;
+  border-radius:10px;
+}
+
+/* BANNER */
+.banner{
+  background:#1b5e20;
+  color:white;
+  padding:30px;
+  text-align:center;
+  border-radius:10px;
+  margin-top:40px;
+}
+
+/* FOOTER */
+footer{
+  background:#0d3b12;
+  color:white;
+  text-align:center;
+  padding:15px;
+  margin-top:40px;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>AgroForte 🌱</h1>
+  <p>Futuro sustentável: produção e natureza em equilíbrio</p>
+</div>
+
+<div class="container">
+
+  <h2>🌍 Sobre o Projeto</h2>
+  <p>
+    O AgroForte promove inovação no campo com foco em sustentabilidade,
+    tecnologia agrícola e preservação ambiental.
+  </p>
+
+  <h2>🚜 Áreas de atuação</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?q=80&w=800">
+      <div class="card-content">
+        <h3>Agricultura Inteligente</h3>
+        <p>Uso de tecnologia para aumentar produção com eficiência.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?q=80&w=800">
+      <div class="card-content">
+        <h3>Preservação Ambiental</h3>
+        <p>Proteção de solos, rios e florestas.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=800">
+      <div class="card-content">
+        <h3>Tecnologia Verde</h3>
+        <p>Inovação sustentável para o futuro do planeta.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>📊 Impacto do projeto</h2>
+
+  <div class="stats">
+    <div class="stat">🌱 +Sustentabilidade</div>
+    <div class="stat">🚜 +Produção eficiente</div>
+    <div class="stat">💧 -Desperdício de água</div>
+    <div class="stat">🌍 +Preservação ambiental</div>
+  </div>
+
+  <div class="banner">
+    <h2>🌱 “Produzir hoje sem destruir o amanhã”</h2>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 AgroForte 🌱 | Projeto Sustentável
+</footer>
+
+<script>
+// animação ao scroll
+const cards = document.querySelectorAll(".card");
+
+function show(){
+  cards.forEach(c=>{
+    if(c.getBoundingClientRect().top < window.innerHeight - 80){
+      c.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", show);
+show();
+</script>
+
+</body>
+</html>
+
